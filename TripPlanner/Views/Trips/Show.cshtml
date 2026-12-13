@@ -49,10 +49,33 @@
                 {
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         @participant.User.UserName
+                        @if (canManage)
+                        {
+                            <form asp-controller="Participants" asp-action="Remove" method="post">
+                                <input type="hidden" name="tripId" value="@Model.Id" />
+                                <input type="hidden" name="userId" value="@participant.UserId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Elimină participantul"><i class="bi bi-x-lg"></i></button>
+                            </form>
+                        }
                     </li>
                 }
             </ul>
 
+            @if (canManage)
+            {
+                <div class="card-body">
+                    <form asp-controller="Participants" asp-action="Add" method="post">
+                        <input type="hidden" name="tripId" value="@Model.Id" />
+                        <label class="form-label">Adaugă un participant</label>
+                        <div class="input-group">
+                            <select name="userId" class="form-select" asp-items="(IEnumerable<SelectListItem>)ViewBag.Users">
+                                <option value="">Alegeți un utilizator</option>
+                            </select>
+                            <button type="submit" class="btn btn-success"><i class="bi bi-person-plus"></i></button>
+                        </div>
+                    </form>
+                </div>
+            }
         </div>
     </div>
 

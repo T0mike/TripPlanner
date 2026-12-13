@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TripPlanner.Data;
 using TripPlanner.Models;
@@ -64,6 +65,11 @@ public class TripsController : Controller
         }
 
         ViewBag.CanManage = CanManage(trip);
+
+        if (CanManage(trip))
+        {
+            ViewBag.Users = await GetAvailableUsers(trip);
+        }
 
         return View(trip);
     }
@@ -176,5 +182,18 @@ public class TripsController : Controller
     private bool CanManage(Trip trip)
     {
         return trip.OrganizerId == _userManager.GetUserId(User) || User.IsInRole("Admin");
+    }
+
+    // utilizatorii care pot fi adăugați: nu sunt organizatorul și nu participă deja
+    private async Task<IEnumerable<SelectListItem>> GetAvailableUsers(Trip trip)
+    {
+        var participantIds = trip.Participants.Select(p => p.UserId).ToList();
+
+        var users = await db.Users
+            .Where(u => u.Id != trip.OrganizerId && !participantIds.Contains(u.Id))
+            .OrderBy(u => u.UserName)
+            .ToListAsync();
+
+        return users.Select(u => new SelectListItem { Value = u.Id, Text = u.UserName });
     }
 }
