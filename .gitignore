@@ -1,0 +1,25 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Ll]og/
+[Ll]ogs/
+*.log
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## Fisiere incarcate de utilizatori
+TripPlanner/wwwroot/uploads/
+
+## Setari locale
+appsettings.Local.json
