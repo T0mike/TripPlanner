@@ -1,3 +1,4 @@
+using System.Web;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -45,6 +46,7 @@ public class ActivitiesController : Controller
         }
 
         ViewBag.CanManage = CanManage(activity.Trip);
+        ViewBag.EmbedUrl = activity.VideoUrl is null ? null : GetEmbedUrl(activity.VideoUrl);
 
         return View(activity);
     }
@@ -92,6 +94,12 @@ public class ActivitiesController : Controller
         activity.MediaPath = null;
 
         CheckImage(Image);
+        CheckVideo(activity.VideoUrl);
+
+        if (Image is null && string.IsNullOrEmpty(activity.VideoUrl))
+        {
+            ModelState.AddModelError("MediaPath", "Adăugați o imagine sau un link video");
+        }
 
         if (ModelState.IsValid)
         {
@@ -152,6 +160,12 @@ public class ActivitiesController : Controller
         }
 
         CheckImage(Image);
+        CheckVideo(requestActivity.VideoUrl);
+
+        if (Image is null && activity.MediaPath is null && string.IsNullOrEmpty(requestActivity.VideoUrl))
+        {
+            ModelState.AddModelError("MediaPath", "Adăugați o imagine sau un link video");
+        }
 
         if (ModelState.IsValid)
         {
@@ -159,6 +173,7 @@ public class ActivitiesController : Controller
             activity.Description = requestActivity.Description;
             activity.StartDate = requestActivity.StartDate;
             activity.EndDate = requestActivity.EndDate;
+            activity.VideoUrl = requestActivity.VideoUrl;
 
             if (Image != null)
             {
@@ -227,6 +242,43 @@ public class ActivitiesController : Controller
         {
             ModelState.AddModelError("MediaPath", "Imaginea poate avea cel mult 5 MB");
         }
+    }
+
+    private void CheckVideo(string? videoUrl)
+    {
+        if (!string.IsNullOrEmpty(videoUrl) && GetEmbedUrl(videoUrl) is null)
+        {
+            ModelState.AddModelError("VideoUrl", "Linkul trebuie să fie un video de pe YouTube sau Vimeo");
+        }
+    }
+
+    private static string? GetEmbedUrl(string videoUrl)
+    {
+        if (!Uri.TryCreate(videoUrl, UriKind.Absolute, out Uri? uri))
+        {
+            return null;
+        }
+
+        string host = uri.Host.Replace("www.", "");
+        string path = uri.AbsolutePath.Trim('/');
+
+        if (host == "youtube.com" && path == "watch")
+        {
+            string? videoId = HttpUtility.ParseQueryString(uri.Query)["v"];
+            return string.IsNullOrEmpty(videoId) ? null : "https://www.youtube.com/embed/" + videoId;
+        }
+
+        if (host == "youtu.be" && path != "")
+        {
+            return "https://www.youtube.com/embed/" + path;
+        }
+
+        if (host == "vimeo.com" && path != "" && path.All(char.IsDigit))
+        {
+            return "https://player.vimeo.com/video/" + path;
+        }
+
+        return null;
     }
 
     private async Task<string> SaveImage(IFormFile image)

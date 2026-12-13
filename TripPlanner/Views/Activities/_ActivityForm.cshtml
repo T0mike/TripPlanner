@@ -27,6 +27,8 @@
     </div>
 </div>
 
+<p class="form-text mb-2">Activitatea trebuie să aibă o imagine, un video sau amândouă.</p>
+
 <div class="mb-3">
     <label for="Image" class="form-label">Imagine (jpg, jpeg, png sau gif, maxim 5 MB)</label>
     @if (Model.MediaPath != null)
@@ -37,4 +39,10 @@
     }
     <input type="file" name="Image" id="Image" class="form-control" accept=".jpg,.jpeg,.png,.gif" />
     <span asp-validation-for="MediaPath" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="VideoUrl" class="form-label">Link video YouTube sau Vimeo</label>
+    <input asp-for="VideoUrl" class="form-control" placeholder="ex: https://www.youtube.com/watch?v=..." />
+    <span asp-validation-for="VideoUrl" class="text-danger"></span>
 </div>
