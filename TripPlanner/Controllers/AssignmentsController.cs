@@ -61,6 +61,48 @@ public class AssignmentsController : Controller
         return RedirectToAction("Show", "Trips", new { id = activity.TripId });
     }
 
+    [HttpPost]
+    public async Task<IActionResult> ChangeStatus(int id, ActivityStatus status, string? returnTo)
+    {
+        TripActivity? activity = await db.TripActivities
+            .Include(a => a.Trip)
+            .FirstOrDefaultAsync(a => a.Id == id);
+
+        if (activity is null || activity.Trip is null)
+        {
+            return NotFound();
+        }
+
+        // organizatorul și adminul pot schimba orice status,
+        // un membru doar statusul activităților atribuite lui
+        bool isAssigned = activity.AssignedUserId == _userManager.GetUserId(User);
+
+        if (!CanManage(activity.Trip) && !isAssigned)
+        {
+            TempData["message"] = "Puteți schimba doar statusul activităților atribuite vouă";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index", "Trips");
+        }
+
+        if (!Enum.IsDefined(status))
+        {
+            return BadRequest();
+        }
+
+        activity.Status = status;
+        await db.SaveChangesAsync();
+
+        TempData["message"] = "Statusul a fost actualizat";
+        TempData["messageType"] = "alert-success";
+
+        if (returnTo == "mine")
+        {
+            return RedirectToAction("Mine");
+        }
+
+        return RedirectToAction("Show", "Trips", new { id = activity.TripId });
+    }
+
     private bool CanManage(Trip trip)
     {
         return trip.OrganizerId == _userManager.GetUserId(User) || User.IsInRole("Admin");
