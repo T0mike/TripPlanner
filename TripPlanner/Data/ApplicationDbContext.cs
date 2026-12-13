@@ -8,6 +8,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 {
     public DbSet<Trip> Trips { get; set; }
     public DbSet<TripParticipant> TripParticipants { get; set; }
+    public DbSet<TripActivity> TripActivities { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -37,5 +38,18 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .WithMany(u => u.OrganizedTrips)
             .HasForeignKey(t => t.OrganizerId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<TripActivity>()
+            .HasOne(a => a.Trip)
+            .WithMany(t => t.Activities)
+            .HasForeignKey(a => a.TripId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // dacă utilizatorul responsabil dispare, activitatea rămâne neatribuită
+        modelBuilder.Entity<TripActivity>()
+            .HasOne(a => a.AssignedUser)
+            .WithMany()
+            .HasForeignKey(a => a.AssignedUserId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }
