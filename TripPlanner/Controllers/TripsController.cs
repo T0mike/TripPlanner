@@ -65,6 +65,7 @@ public class TripsController : Controller
         }
 
         ViewBag.CanManage = CanManage(trip);
+        ViewBag.UserId = userId;
 
         if (CanManage(trip))
         {
