@@ -30,10 +30,40 @@ body {
   text-align: start;
 }
 
+.hero {
+  background: linear-gradient(135deg, #198754 0%, #0f5132 100%);
+}
+
+.hero-icon {
+  font-size: 9rem;
+  opacity: 0.85;
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  color: #198754;
+}
+
+.step-number {
+  width: 3rem;
+  height: 3rem;
+  line-height: 3rem;
+  margin: 0 auto;
+  border-radius: 50%;
+  background-color: #198754;
+  color: white;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
 .trip-card {
   transition: transform 0.15s;
 }
 
 .trip-card:hover {
   transform: translateY(-3px);
+}
+
+.cta {
+  background-color: #e8f5ee;
 }
