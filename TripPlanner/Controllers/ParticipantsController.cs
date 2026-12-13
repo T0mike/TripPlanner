@@ -89,6 +89,16 @@ public class ParticipantsController : Controller
             return NotFound();
         }
 
+        // activitățile atribuite lui în această călătorie rămân fără responsabil
+        var assigned = await db.TripActivities
+            .Where(a => a.TripId == tripId && a.AssignedUserId == userId)
+            .ToListAsync();
+
+        foreach (var activity in assigned)
+        {
+            activity.AssignedUserId = null;
+        }
+
         db.TripParticipants.Remove(participant);
         await db.SaveChangesAsync();
 
