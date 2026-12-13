@@ -1,8 +1,153 @@
+@inject SignInManager<ApplicationUser> SignInManager
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Planificați călătorii în grup";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Trip Planner</h1>
-    <p>Planificarea călătoriilor în grup.</p>
-</div>
+<section class="hero rounded-4 p-5 mb-5 text-white">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <h1 class="display-5 fw-bold">Călătoriile în grup, fără haos.</h1>
+            <p class="lead my-4">
+                Trip Planner adună într-un singur loc tot ce ține de o excursie, un city break sau o tabără:
+                cine vine, ce este de făcut, cine se ocupă de fiecare lucru și până când.
+            </p>
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <a class="btn btn-light btn-lg me-2" asp-controller="Trips" asp-action="New">Planifică o călătorie</a>
+                <a class="btn btn-outline-light btn-lg" asp-controller="Trips" asp-action="Index">Călătoriile mele</a>
+            }
+            else
+            {
+                <a class="btn btn-light btn-lg me-2" asp-area="Identity" asp-page="/Account/Register">Creează un cont gratuit</a>
+                <a class="btn btn-outline-light btn-lg" asp-area="Identity" asp-page="/Account/Login">Am deja cont</a>
+            }
+        </div>
+        <div class="col-lg-5 d-none d-lg-block text-center">
+            <i class="bi bi-airplane-engines hero-icon"></i>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="text-center mb-4">De ce Trip Planner?</h2>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-people feature-icon"></i>
+                    <h5 class="mt-3">Toată lumea la un loc</h5>
+                    <p class="text-muted mb-0">Organizatorul își adaugă prietenii în călătorie și toți văd același plan.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-list-check feature-icon"></i>
+                    <h5 class="mt-3">Activități clare</h5>
+                    <p class="text-muted mb-0">Cazare, bilete, vizite: fiecare activitate are termen, status și un responsabil.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-chat-dots feature-icon"></i>
+                    <h5 class="mt-3">Discuții pe subiect</h5>
+                    <p class="text-muted mb-0">Comentariile stau lângă activitatea la care se referă, nu pierdute într-un grup de chat.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-stars feature-icon"></i>
+                    <h5 class="mt-3">Rezumat inteligent</h5>
+                    <p class="text-muted mb-0">Un asistent AI vă spune pe scurt ce s-a rezolvat și ce mai rămâne de făcut.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="text-center mb-4">Cum funcționează</h2>
+    <div class="row text-center g-4">
+        <div class="col-md-4">
+            <div class="step-number">1</div>
+            <h5 class="mt-3">Creați călătoria</h5>
+            <p class="text-muted">Titlu, destinație și perioadă. Cine o creează devine organizatorul ei.</p>
+        </div>
+        <div class="col-md-4">
+            <div class="step-number">2</div>
+            <h5 class="mt-3">Adăugați participanții</h5>
+            <p class="text-muted">Alegeți din utilizatorii platformei pe cei care vin cu voi.</p>
+        </div>
+        <div class="col-md-4">
+            <div class="step-number">3</div>
+            <h5 class="mt-3">Împărțiți sarcinile</h5>
+            <p class="text-muted">Fiecare știe ce are de făcut și își actualizează singur progresul.</p>
+        </div>
+    </div>
+</section>
+
+@if (ViewBag.Trips.Count > 0)
+{
+    <section class="mb-5">
+        <h2 class="text-center mb-4">Călătorii planificate pe platformă</h2>
+        <div class="row g-4">
+            @foreach (Trip trip in ViewBag.Trips)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 trip-card">
+                        <div class="card-body">
+                            <h5 class="card-title">@trip.Title</h5>
+                            <p class="mb-1"><i class="bi bi-geo-alt"></i> @trip.Destination</p>
+                            <p class="mb-1"><i class="bi bi-calendar-event"></i> @trip.StartDate?.ToString("dd.MM.yyyy") - @trip.EndDate?.ToString("dd.MM.yyyy")</p>
+                            <p class="text-muted mb-0"><i class="bi bi-list-check"></i> @trip.Activities.Count activități planificate</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<section class="mb-5">
+    <h2 class="text-center mb-4">Ce spun utilizatorii</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 bg-light">
+                <div class="card-body">
+                    <p class="fst-italic">„Am organizat o excursie la munte pentru 12 colegi și pentru prima dată nimeni nu a uitat de rezervarea cabanei.”</p>
+                    <p class="mb-0 fw-semibold">Andreea, Cluj-Napoca</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 bg-light">
+                <div class="card-body">
+                    <p class="fst-italic">„Îmi place că văd doar ce am eu de făcut. Bifez și gata, organizatorul știe imediat.”</p>
+                    <p class="mb-0 fw-semibold">Radu, București</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 bg-light">
+                <div class="card-body">
+                    <p class="fst-italic">„Rezumatul de la final m-a scutit de zeci de mesaje în grupul de WhatsApp.”</p>
+                    <p class="mb-0 fw-semibold">Ioana, Iași</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (!SignInManager.IsSignedIn(User))
+{
+    <section class="text-center p-5 rounded-4 cta mb-4">
+        <h2>Următoarea călătorie începe aici</h2>
+        <p class="text-muted">Contul este gratuit și durează un minut.</p>
+        <a class="btn btn-success btn-lg" asp-area="Identity" asp-page="/Account/Register">Creează un cont</a>
+    </section>
+}
