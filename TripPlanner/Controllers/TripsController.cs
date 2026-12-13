@@ -146,6 +146,32 @@ public class TripsController : Controller
         return View(requestTrip);
     }
 
+    [HttpPost]
+    public async Task<IActionResult> Delete(int id)
+    {
+        Trip? trip = await db.Trips.FindAsync(id);
+
+        if (trip is null)
+        {
+            return NotFound();
+        }
+
+        if (!CanManage(trip))
+        {
+            TempData["message"] = "Doar organizatorul poate șterge această călătorie";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index");
+        }
+
+        // participările și activitățile se șterg în cascadă
+        db.Trips.Remove(trip);
+        await db.SaveChangesAsync();
+
+        TempData["message"] = "Călătoria a fost ștearsă";
+        TempData["messageType"] = "alert-success";
+        return RedirectToAction("Index");
+    }
+
     // organizatorul călătoriei sau administratorul
     private bool CanManage(Trip trip)
     {

@@ -22,6 +22,10 @@
             {
                 <div class="d-flex gap-2">
                     <a class="btn btn-outline-success" asp-controller="Trips" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil"></i> Editează</a>
+                    <form asp-controller="Trips" asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                          onsubmit="return confirm('Sigur ștergeți călătoria? Se șterg și activitățile ei.')">
+                        <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash"></i> Șterge</button>
+                    </form>
                 </div>
             }
         </div>
