@@ -121,7 +121,7 @@
 
                         <li class="list-group-item">
                             <div class="d-flex justify-content-between align-items-center">
-                                <strong>@activity.Title</strong>
+                                <a class="fw-bold text-decoration-none" asp-controller="Activities" asp-action="Show" asp-route-id="@activity.Id">@activity.Title</a>
                                 @if (canManage || activity.AssignedUserId == userId)
                                 {
                                     <form asp-controller="Assignments" asp-action="ChangeStatus" asp-route-id="@activity.Id" method="post">

@@ -1,0 +1,40 @@
+@model TripActivity
+@{
+    ViewData["Title"] = Model.Title;
+    bool canManage = ViewBag.CanManage;
+
+    string statusText = Model.Status switch
+    {
+        ActivityStatus.DeFacut => "De făcut",
+        ActivityStatus.InDesfasurare => "În desfășurare",
+        _ => "Finalizată"
+    };
+    string statusClass = Model.Status switch
+    {
+        ActivityStatus.DeFacut => "bg-secondary",
+        ActivityStatus.InDesfasurare => "bg-warning text-dark",
+        _ => "bg-success"
+    };
+}
+
+<a class="btn btn-link px-0 mb-2" asp-controller="Trips" asp-action="Show" asp-route-id="@Model.TripId"><i class="bi bi-arrow-left"></i> Înapoi la @Model.Trip?.Title</a>
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+                <h2 class="card-title mb-1">@Model.Title</h2>
+                <p class="text-muted mb-0">
+                    <i class="bi bi-calendar-event"></i> @Model.StartDate?.ToString("dd.MM.yyyy HH:mm") - @Model.EndDate?.ToString("dd.MM.yyyy HH:mm")
+                </p>
+            </div>
+            <span class="badge @statusClass fs-6">@statusText</span>
+        </div>
+
+        <hr />
+        <p class="card-text">@Model.Description</p>
+        <p class="text-muted small mb-0">
+            <i class="bi bi-person"></i> Responsabil: @(Model.AssignedUser?.UserName ?? "neatribuită")
+        </p>
+    </div>
+</div>

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using TripPlanner.Data;
 using TripPlanner.Models;
 
@@ -16,6 +17,33 @@ public class ActivitiesController : Controller
     {
         db = context;
         _userManager = userManager;
+    }
+
+    public async Task<IActionResult> Show(int id)
+    {
+        TripActivity? activity = await db.TripActivities
+            .Include(a => a.Trip).ThenInclude(t => t!.Participants)
+            .Include(a => a.AssignedUser)
+            .FirstOrDefaultAsync(a => a.Id == id);
+
+        if (activity is null || activity.Trip is null)
+        {
+            return NotFound();
+        }
+
+        var userId = _userManager.GetUserId(User);
+        bool isParticipant = activity.Trip.Participants.Any(p => p.UserId == userId);
+
+        if (!CanManage(activity.Trip) && !isParticipant)
+        {
+            TempData["message"] = "Nu aveți acces la această activitate";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index", "Trips");
+        }
+
+        ViewBag.CanManage = CanManage(activity.Trip);
+
+        return View(activity);
     }
 
     public async Task<IActionResult> New(int tripId)
