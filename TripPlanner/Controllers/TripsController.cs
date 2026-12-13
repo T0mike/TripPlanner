@@ -63,7 +63,87 @@ public class TripsController : Controller
             return RedirectToAction("Index");
         }
 
+        ViewBag.CanManage = CanManage(trip);
+
         return View(trip);
+    }
+
+    public IActionResult New()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> New(Trip trip)
+    {
+        // cine creează călătoria devine organizatorul ei
+        trip.OrganizerId = _userManager.GetUserId(User);
+        trip.CreatedAt = DateTime.Now;
+
+        if (ModelState.IsValid)
+        {
+            db.Trips.Add(trip);
+            await db.SaveChangesAsync();
+
+            TempData["message"] = "Călătoria a fost creată";
+            TempData["messageType"] = "alert-success";
+            return RedirectToAction("Show", new { id = trip.Id });
+        }
+
+        return View(trip);
+    }
+
+    public async Task<IActionResult> Edit(int id)
+    {
+        Trip? trip = await db.Trips.FindAsync(id);
+
+        if (trip is null)
+        {
+            return NotFound();
+        }
+
+        if (!CanManage(trip))
+        {
+            TempData["message"] = "Doar organizatorul poate modifica această călătorie";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index");
+        }
+
+        return View(trip);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Edit(int id, Trip requestTrip)
+    {
+        Trip? trip = await db.Trips.FindAsync(id);
+
+        if (trip is null)
+        {
+            return NotFound();
+        }
+
+        if (!CanManage(trip))
+        {
+            TempData["message"] = "Doar organizatorul poate modifica această călătorie";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index");
+        }
+
+        if (ModelState.IsValid)
+        {
+            trip.Title = requestTrip.Title;
+            trip.Destination = requestTrip.Destination;
+            trip.Description = requestTrip.Description;
+            trip.StartDate = requestTrip.StartDate;
+            trip.EndDate = requestTrip.EndDate;
+            await db.SaveChangesAsync();
+
+            TempData["message"] = "Călătoria a fost modificată";
+            TempData["messageType"] = "alert-success";
+            return RedirectToAction("Show", new { id });
+        }
+
+        return View(requestTrip);
     }
 
     // organizatorul călătoriei sau administratorul

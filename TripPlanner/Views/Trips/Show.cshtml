@@ -1,6 +1,7 @@
 @model Trip
 @{
     ViewData["Title"] = Model.Title;
+    bool canManage = ViewBag.CanManage;
 }
 
 <a class="btn btn-link px-0 mb-2" asp-controller="Trips" asp-action="Index"><i class="bi bi-arrow-left"></i> Înapoi la călătorii</a>
@@ -16,6 +17,13 @@
                     <i class="bi bi-calendar-event"></i> @Model.StartDate?.ToString("dd.MM.yyyy") - @Model.EndDate?.ToString("dd.MM.yyyy")
                 </p>
             </div>
+
+            @if (canManage)
+            {
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-success" asp-controller="Trips" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil"></i> Editează</a>
+                </div>
+            }
         </div>
 
         <hr />
