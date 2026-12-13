@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Călătoriile mele";
+    string? userId = ViewBag.UserId;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">@(User.IsInRole("Admin") ? "Toate călătoriile" : "Călătoriile mele")</h2>
+    <a class="btn btn-success" asp-controller="Trips" asp-action="New"><i class="bi bi-plus-lg"></i> Călătorie nouă</a>
+</div>
+
+@if (ViewBag.Trips.Count == 0)
+{
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-suitcase2 fs-1"></i>
+        <p class="mt-3">Nu faceți parte din nicio călătorie. Creați una și invitați-vă prietenii.</p>
+    </div>
+}
+
+<div class="row">
+    @foreach (Trip trip in ViewBag.Trips)
+    {
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 trip-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5 class="card-title">@trip.Title</h5>
+                        @if (trip.OrganizerId == userId)
+                        {
+                            <span class="badge bg-success">Organizator</span>
+                        }
+                        else if (trip.Participants.Any(p => p.UserId == userId))
+                        {
+                            <span class="badge bg-secondary">Participant</span>
+                        }
+                    </div>
+                    <p class="mb-1"><i class="bi bi-geo-alt"></i> @trip.Destination</p>
+                    <p class="mb-1"><i class="bi bi-calendar-event"></i> @trip.StartDate?.ToString("dd.MM.yyyy") - @trip.EndDate?.ToString("dd.MM.yyyy")</p>
+                    <p class="mb-0 text-muted"><i class="bi bi-people"></i> @(trip.Participants.Count + 1) persoane</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a class="btn btn-outline-success w-100" asp-controller="Trips" asp-action="Show" asp-route-id="@trip.Id">Deschide călătoria</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,25 @@
+@model Trip
+@{
+    ViewData["Title"] = "Editare călătorie";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h2 class="mb-4">Editare călătorie</h2>
+
+        <div class="card">
+            <div class="card-body">
+                <form asp-controller="Trips" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                    <partial name="_TripForm" model="Model" />
+
+                    <button type="submit" class="btn btn-success">Salvează modificările</button>
+                    <a class="btn btn-outline-secondary" asp-controller="Trips" asp-action="Show" asp-route-id="@Model.Id">Renunță</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
