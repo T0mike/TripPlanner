@@ -1,0 +1,90 @@
+@model Trip
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<a class="btn btn-link px-0 mb-2" asp-controller="Trips" asp-action="Index"><i class="bi bi-arrow-left"></i> Înapoi la călătorii</a>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+                <h2 class="card-title mb-1">@Model.Title</h2>
+                <p class="text-muted mb-0">
+                    <i class="bi bi-geo-alt"></i> @Model.Destination
+                    <span class="mx-2">|</span>
+                    <i class="bi bi-calendar-event"></i> @Model.StartDate?.ToString("dd.MM.yyyy") - @Model.EndDate?.ToString("dd.MM.yyyy")
+                </p>
+            </div>
+        </div>
+
+        <hr />
+        <p class="card-text">@Model.Description</p>
+        <p class="text-muted small mb-0"><i class="bi bi-person-badge"></i> Organizator: @Model.Organizer?.UserName</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white"><h5 class="mb-0"><i class="bi bi-people"></i> Participanți (@(Model.Participants.Count + 1))</h5></div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @Model.Organizer?.UserName
+                    <span class="badge bg-success">Organizator</span>
+                </li>
+                @foreach (var participant in Model.Participants.OrderBy(p => p.User.UserName))
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        @participant.User.UserName
+                    </li>
+                }
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="col-lg-8 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white"><h5 class="mb-0"><i class="bi bi-list-check"></i> Activități</h5></div>
+            @if (Model.Activities.Count == 0)
+            {
+                <div class="card-body text-muted">Călătoria nu are încă activități.</div>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var activity in Model.Activities.OrderBy(a => a.StartDate))
+                    {
+                        string statusText = activity.Status switch
+                        {
+                            ActivityStatus.DeFacut => "De făcut",
+                            ActivityStatus.InDesfasurare => "În desfășurare",
+                            _ => "Finalizată"
+                        };
+                        string statusClass = activity.Status switch
+                        {
+                            ActivityStatus.DeFacut => "bg-secondary",
+                            ActivityStatus.InDesfasurare => "bg-warning text-dark",
+                            _ => "bg-success"
+                        };
+
+                        <li class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong>@activity.Title</strong>
+                                <span class="badge @statusClass">@statusText</span>
+                            </div>
+                            <small class="text-muted">
+                                @activity.StartDate?.ToString("dd.MM.yyyy HH:mm") - @activity.EndDate?.ToString("dd.MM.yyyy HH:mm")
+                                @if (activity.AssignedUser != null)
+                                {
+                                    <span class="ms-2"><i class="bi bi-person"></i> @activity.AssignedUser.UserName</span>
+                                }
+                            </small>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</div>
