@@ -28,7 +28,17 @@
                     <i class="bi bi-calendar-event"></i> @Model.StartDate?.ToString("dd.MM.yyyy HH:mm") - @Model.EndDate?.ToString("dd.MM.yyyy HH:mm")
                 </p>
             </div>
-            <span class="badge @statusClass fs-6">@statusText</span>
+            <div class="d-flex gap-2 align-items-center">
+                <span class="badge @statusClass fs-6">@statusText</span>
+                @if (canManage)
+                {
+                    <a class="btn btn-outline-success" asp-controller="Activities" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil"></i> Editează</a>
+                    <form asp-controller="Activities" asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                          onsubmit="return confirm('Sigur ștergeți activitatea?')">
+                        <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash"></i> Șterge</button>
+                    </form>
+                }
+            </div>
         </div>
 
         <hr />

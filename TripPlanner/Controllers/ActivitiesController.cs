@@ -100,6 +100,89 @@ public class ActivitiesController : Controller
         return View(activity);
     }
 
+    public async Task<IActionResult> Edit(int id)
+    {
+        TripActivity? activity = await db.TripActivities
+            .Include(a => a.Trip)
+            .FirstOrDefaultAsync(a => a.Id == id);
+
+        if (activity is null || activity.Trip is null)
+        {
+            return NotFound();
+        }
+
+        if (!CanManage(activity.Trip))
+        {
+            TempData["message"] = "Doar organizatorul poate modifica această activitate";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index", "Trips");
+        }
+
+        return View(activity);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Edit(int id, TripActivity requestActivity)
+    {
+        TripActivity? activity = await db.TripActivities
+            .Include(a => a.Trip)
+            .FirstOrDefaultAsync(a => a.Id == id);
+
+        if (activity is null || activity.Trip is null)
+        {
+            return NotFound();
+        }
+
+        if (!CanManage(activity.Trip))
+        {
+            TempData["message"] = "Doar organizatorul poate modifica această activitate";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index", "Trips");
+        }
+
+        if (ModelState.IsValid)
+        {
+            activity.Title = requestActivity.Title;
+            activity.Description = requestActivity.Description;
+            activity.StartDate = requestActivity.StartDate;
+            activity.EndDate = requestActivity.EndDate;
+            await db.SaveChangesAsync();
+
+            TempData["message"] = "Activitatea a fost modificată";
+            TempData["messageType"] = "alert-success";
+            return RedirectToAction("Show", new { id });
+        }
+
+        return View(requestActivity);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Delete(int id)
+    {
+        TripActivity? activity = await db.TripActivities
+            .Include(a => a.Trip)
+            .FirstOrDefaultAsync(a => a.Id == id);
+
+        if (activity is null || activity.Trip is null)
+        {
+            return NotFound();
+        }
+
+        if (!CanManage(activity.Trip))
+        {
+            TempData["message"] = "Doar organizatorul poate șterge această activitate";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index", "Trips");
+        }
+
+        db.TripActivities.Remove(activity);
+        await db.SaveChangesAsync();
+
+        TempData["message"] = "Activitatea a fost ștearsă";
+        TempData["messageType"] = "alert-success";
+        return RedirectToAction("Show", "Trips", new { id = activity.TripId });
+    }
+
     private bool CanManage(Trip trip)
     {
         return trip.OrganizerId == _userManager.GetUserId(User) || User.IsInRole("Admin");
