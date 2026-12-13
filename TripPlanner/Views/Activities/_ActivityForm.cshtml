@@ -26,3 +26,15 @@
         <span asp-validation-for="EndDate" class="text-danger"></span>
     </div>
 </div>
+
+<div class="mb-3">
+    <label for="Image" class="form-label">Imagine (jpg, jpeg, png sau gif, maxim 5 MB)</label>
+    @if (Model.MediaPath != null)
+    {
+        <div class="mb-2">
+            <img src="@Model.MediaPath" class="img-thumbnail" style="max-height: 150px" alt="Imaginea activității" />
+        </div>
+    }
+    <input type="file" name="Image" id="Image" class="form-control" accept=".jpg,.jpeg,.png,.gif" />
+    <span asp-validation-for="MediaPath" class="text-danger"></span>
+</div>

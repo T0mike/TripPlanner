@@ -12,11 +12,14 @@ public class ActivitiesController : Controller
 {
     private readonly ApplicationDbContext db;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IWebHostEnvironment _env;
+    private readonly string[] allowedExtensions = { ".jpg", ".jpeg", ".png", ".gif" };
 
-    public ActivitiesController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+    public ActivitiesController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, IWebHostEnvironment env)
     {
         db = context;
         _userManager = userManager;
+        _env = env;
     }
 
     public async Task<IActionResult> Show(int id)
@@ -68,7 +71,7 @@ public class ActivitiesController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> New(TripActivity activity)
+    public async Task<IActionResult> New(TripActivity activity, IFormFile? Image)
     {
         Trip? trip = await db.Trips.FindAsync(activity.TripId);
 
@@ -86,9 +89,17 @@ public class ActivitiesController : Controller
 
         activity.Status = ActivityStatus.DeFacut;
         activity.AssignedUserId = null;
+        activity.MediaPath = null;
+
+        CheckImage(Image);
 
         if (ModelState.IsValid)
         {
+            if (Image != null)
+            {
+                activity.MediaPath = await SaveImage(Image);
+            }
+
             db.TripActivities.Add(activity);
             await db.SaveChangesAsync();
 
@@ -122,7 +133,7 @@ public class ActivitiesController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Edit(int id, TripActivity requestActivity)
+    public async Task<IActionResult> Edit(int id, TripActivity requestActivity, IFormFile? Image)
     {
         TripActivity? activity = await db.TripActivities
             .Include(a => a.Trip)
@@ -140,12 +151,21 @@ public class ActivitiesController : Controller
             return RedirectToAction("Index", "Trips");
         }
 
+        CheckImage(Image);
+
         if (ModelState.IsValid)
         {
             activity.Title = requestActivity.Title;
             activity.Description = requestActivity.Description;
             activity.StartDate = requestActivity.StartDate;
             activity.EndDate = requestActivity.EndDate;
+
+            if (Image != null)
+            {
+                DeleteImage(activity.MediaPath);
+                activity.MediaPath = await SaveImage(Image);
+            }
+
             await db.SaveChangesAsync();
 
             TempData["message"] = "Activitatea a fost modificată";
@@ -153,6 +173,7 @@ public class ActivitiesController : Controller
             return RedirectToAction("Show", new { id });
         }
 
+        requestActivity.MediaPath = activity.MediaPath;
         return View(requestActivity);
     }
 
@@ -177,6 +198,7 @@ public class ActivitiesController : Controller
 
         db.TripActivities.Remove(activity);
         await db.SaveChangesAsync();
+        DeleteImage(activity.MediaPath);
 
         TempData["message"] = "Activitatea a fost ștearsă";
         TempData["messageType"] = "alert-success";
@@ -186,5 +208,54 @@ public class ActivitiesController : Controller
     private bool CanManage(Trip trip)
     {
         return trip.OrganizerId == _userManager.GetUserId(User) || User.IsInRole("Admin");
+    }
+
+    private void CheckImage(IFormFile? image)
+    {
+        if (image is null)
+        {
+            return;
+        }
+
+        string extension = Path.GetExtension(image.FileName).ToLowerInvariant();
+
+        if (!allowedExtensions.Contains(extension))
+        {
+            ModelState.AddModelError("MediaPath", "Sunt permise doar imagini jpg, jpeg, png sau gif");
+        }
+        else if (image.Length > 5 * 1024 * 1024)
+        {
+            ModelState.AddModelError("MediaPath", "Imaginea poate avea cel mult 5 MB");
+        }
+    }
+
+    private async Task<string> SaveImage(IFormFile image)
+    {
+        string folder = Path.Combine(_env.WebRootPath, "uploads", "activities");
+        Directory.CreateDirectory(folder);
+
+        string fileName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName).ToLowerInvariant();
+
+        using (var fileStream = new FileStream(Path.Combine(folder, fileName), FileMode.Create))
+        {
+            await image.CopyToAsync(fileStream);
+        }
+
+        return "/uploads/activities/" + fileName;
+    }
+
+    private void DeleteImage(string? mediaPath)
+    {
+        if (mediaPath is null)
+        {
+            return;
+        }
+
+        string fullPath = Path.Combine(_env.WebRootPath, mediaPath.TrimStart('/'));
+
+        if (System.IO.File.Exists(fullPath))
+        {
+            System.IO.File.Delete(fullPath);
+        }
     }
 }

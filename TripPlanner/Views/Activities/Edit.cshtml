@@ -9,7 +9,7 @@
 
         <div class="card">
             <div class="card-body">
-                <form asp-controller="Activities" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                <form asp-controller="Activities" asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
                     <partial name="_ActivityForm" model="Model" />
 
                     <button type="submit" class="btn btn-success">Salvează modificările</button>
