@@ -19,6 +19,21 @@ public class AssignmentsController : Controller
         _userManager = userManager;
     }
 
+    // activitățile atribuite utilizatorului curent
+    public async Task<IActionResult> Mine()
+    {
+        var userId = _userManager.GetUserId(User);
+
+        ViewBag.Activities = await db.TripActivities
+            .Include(a => a.Trip)
+            .Where(a => a.AssignedUserId == userId)
+            .OrderBy(a => a.Status)
+            .ThenBy(a => a.EndDate)
+            .ToListAsync();
+
+        return View();
+    }
+
     [HttpPost]
     public async Task<IActionResult> Assign(int id, string? userId)
     {

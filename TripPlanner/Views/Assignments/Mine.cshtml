@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Activitățile mele";
+}
+
+<h2 class="mb-4">Activitățile mele</h2>
+
+@if (ViewBag.Activities.Count == 0)
+{
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-check2-circle fs-1"></i>
+        <p class="mt-3">Nu aveți nicio activitate atribuită.</p>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Activitate</th>
+                        <th>Călătorie</th>
+                        <th>Perioadă</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (TripActivity activity in ViewBag.Activities)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@activity.Title</strong>
+                                <div class="small text-muted">@activity.Description</div>
+                            </td>
+                            <td>
+                                <a asp-controller="Trips" asp-action="Show" asp-route-id="@activity.TripId">@activity.Trip?.Title</a>
+                            </td>
+                            <td class="small">
+                                @activity.StartDate?.ToString("dd.MM.yyyy HH:mm")<br />
+                                @activity.EndDate?.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+                            <td>
+                                <form asp-controller="Assignments" asp-action="ChangeStatus" asp-route-id="@activity.Id" method="post">
+                                    <input type="hidden" name="returnTo" value="mine" />
+                                    <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                        @foreach (var item in Html.GetEnumSelectList<ActivityStatus>())
+                                        {
+                                            <option value="@item.Value" selected="@(item.Value == ((int)activity.Status).ToString())">@item.Text</option>
+                                        }
+                                    </select>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
