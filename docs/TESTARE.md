@@ -9,7 +9,7 @@ Testat pe 13.12.2026; capturile sunt din 14.12.2026.
 | # | Cont | Pași | Rezultat așteptat | OK | Captură |
 | --- | --- | --- | --- | --- | --- |
 | T01 | vizitator | deschide pagina principală | descriere, avantaje, 3 călătorii din baza de date, testimoniale, butoane Register / Login | [x] | [01](screenshots/01-prezentare.png) |
-| T02 | vizitator | deschide „Călătoriile mele” scriind `/Trips` | redirect la Login (`[Authorize]`) | [ ] | |
+| T02 | vizitator | deschide „Călătoriile mele” scriind `/Trips` | redirect la Login (`[Authorize]`) | [x] | |
 | T03 | ana | Călătoriile mele | Roma cu badge „Organizator”, Bucegi și Viena cu „Participant” | [x] | [02](screenshots/02-calatoriile-mele.png) |
 | T04 | ana | Călătorie nouă → trimite formularul gol | mesaj sub fiecare câmp obligatoriu, nimic salvat | [x] | [03](screenshots/03-validare-formular-gol.png) |
 | T05 | ana | data de sfârșit 18.02.2027, de început 20.02.2027 | „Data de sfârșit nu poate fi înaintea datei de început” (validare pe server) | [x] | [04](screenshots/04-validare-date.png) |
