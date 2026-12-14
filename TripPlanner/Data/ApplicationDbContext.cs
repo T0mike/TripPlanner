@@ -14,11 +14,9 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     {
         base.OnModelCreating(modelBuilder);
 
-        // cheie primară compusă pentru tabelul asociativ
         modelBuilder.Entity<TripParticipant>()
             .HasKey(tp => new { tp.TripId, tp.UserId });
 
-        // la ștergerea unei călătorii se șterg și participările ei
         modelBuilder.Entity<TripParticipant>()
             .HasOne(tp => tp.Trip)
             .WithMany(t => t.Participants)
@@ -45,7 +43,6 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasForeignKey(a => a.TripId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // dacă utilizatorul responsabil dispare, activitatea rămâne neatribuită
         modelBuilder.Entity<TripActivity>()
             .HasOne(a => a.AssignedUser)
             .WithMany()

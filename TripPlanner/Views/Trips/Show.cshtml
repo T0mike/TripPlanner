@@ -4,7 +4,6 @@
     bool canManage = ViewBag.CanManage;
     string? userId = ViewBag.UserId;
 
-    // cei cărora li se poate atribui o activitate: organizatorul și participanții
     var people = new List<ApplicationUser>();
     if (Model.Organizer != null)
     {

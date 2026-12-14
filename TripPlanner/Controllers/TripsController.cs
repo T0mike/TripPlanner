@@ -20,8 +20,6 @@ public class TripsController : Controller
         _userManager = userManager;
     }
 
-    // călătoriile pe care le organizez sau la care particip
-    // administratorul le vede pe toate
     public async Task<IActionResult> Index()
     {
         var userId = _userManager.GetUserId(User);
@@ -83,7 +81,6 @@ public class TripsController : Controller
     [HttpPost]
     public async Task<IActionResult> New(Trip trip)
     {
-        // cine creează călătoria devine organizatorul ei
         trip.OrganizerId = _userManager.GetUserId(User);
         trip.CreatedAt = DateTime.Now;
 
@@ -179,13 +176,11 @@ public class TripsController : Controller
         return RedirectToAction("Index");
     }
 
-    // organizatorul călătoriei sau administratorul
     private bool CanManage(Trip trip)
     {
         return trip.OrganizerId == _userManager.GetUserId(User) || User.IsInRole("Admin");
     }
 
-    // utilizatorii care pot fi adăugați: nu sunt organizatorul și nu participă deja
     private async Task<IEnumerable<SelectListItem>> GetAvailableUsers(Trip trip)
     {
         var participantIds = trip.Participants.Select(p => p.UserId).ToList();
