@@ -15,10 +15,8 @@ public class HomeController : Controller
         db = context;
     }
 
-    // pagina de prezentare, accesibilă și vizitatorilor neautentificați
     public async Task<IActionResult> Index()
     {
-        // câteva călătorii din baza de date, afișate ca exemple
         ViewBag.Trips = await db.Trips
             .Include(t => t.Activities)
             .OrderBy(t => t.StartDate)

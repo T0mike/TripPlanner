@@ -26,14 +26,12 @@ public class TripActivity : IValidatableObject
     // calea imaginii încărcate, de forma /uploads/activities/<nume>.jpg
     public string? MediaPath { get; set; }
 
-    // link YouTube sau Vimeo
     public string? VideoUrl { get; set; }
 
     public int TripId { get; set; }
 
     public virtual Trip? Trip { get; set; }
 
-    // participantul căruia îi este atribuită activitatea (poate lipsi)
     public string? AssignedUserId { get; set; }
 
     public virtual ApplicationUser? AssignedUser { get; set; }

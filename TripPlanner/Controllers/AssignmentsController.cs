@@ -19,7 +19,6 @@ public class AssignmentsController : Controller
         _userManager = userManager;
     }
 
-    // activitățile atribuite utilizatorului curent
     public async Task<IActionResult> Mine()
     {
         var userId = _userManager.GetUserId(User);
