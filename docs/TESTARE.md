@@ -23,7 +23,7 @@ Testat pe 13.12.2026; capturile sunt din 14.12.2026.
 | T13 | admin | Călătoriile mele | toate călătoriile, titlul „Toate călătoriile” | [x] | [09](screenshots/09-admin-toate-calatoriile.png) |
 | T14 | ana | Roma → schimbă responsabilul „Vizită la Muzeele Vaticanului” în bogdan | salvat, mesaj „Activitatea a fost atribuită” | [x] | [05](screenshots/05-pagina-calatoriei-organizator.png) |
 | T15 | ana | Roma → schimbă statusul unei activități | statusul nou salvat | [x] | |
-| T16 | ana | Activitățile mele | activitățile atribuite ei („Rezervarea cabanei”, Bucegi) | [x] |  |
+| T16 | ana | Activitățile mele | activitățile atribuite ei („Rezervarea cabanei”, Bucegi) | [x] | [11](screenshots/11-activitatile-mele.png) |
 | T17 | bogdan | schimbă statusul „Rezervarea cazării” | salvat, rămâne pe „Activitățile mele” | [ ] | |
 | T18 | ana | Bucegi (doar participant) | status modificabil doar la „Rezervarea cabanei”, atribuită ei; la cealaltă, doar badge | [x] | [08](screenshots/08-pagina-calatoriei-participant.png) |
 | T19 | ana | POST manual la `/Assignments/ChangeStatus` pe o activitate neatribuită ei, din altă călătorie | refuzat cu mesaj, statusul nu se schimbă | [x] | |
