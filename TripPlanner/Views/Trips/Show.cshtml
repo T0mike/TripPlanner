@@ -90,7 +90,13 @@
 
     <div class="col-lg-8 mb-4">
         <div class="card h-100">
-            <div class="card-header bg-white"><h5 class="mb-0"><i class="bi bi-list-check"></i> Activități</h5></div>
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-list-check"></i> Activități</h5>
+                @if (canManage)
+                {
+                    <a class="btn btn-sm btn-success" asp-controller="Activities" asp-action="New" asp-route-tripId="@Model.Id"><i class="bi bi-plus-lg"></i> Adaugă activitate</a>
+                }
+            </div>
             @if (Model.Activities.Count == 0)
             {
                 <div class="card-body text-muted">Călătoria nu are încă activități.</div>
@@ -115,7 +121,7 @@
 
                         <li class="list-group-item">
                             <div class="d-flex justify-content-between align-items-center">
-                                <strong>@activity.Title</strong>
+                                <a class="fw-bold text-decoration-none" asp-controller="Activities" asp-action="Show" asp-route-id="@activity.Id">@activity.Title</a>
                                 @if (canManage || activity.AssignedUserId == userId)
                                 {
                                     <form asp-controller="Assignments" asp-action="ChangeStatus" asp-route-id="@activity.Id" method="post">
