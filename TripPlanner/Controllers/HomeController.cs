@@ -20,7 +20,7 @@ public class HomeController : Controller
         ViewBag.Trips = await db.Trips
             .Include(t => t.Activities)
             .OrderBy(t => t.StartDate)
-            .Take(3)
+            .Take(6)
             .ToListAsync();
 
         return View();
