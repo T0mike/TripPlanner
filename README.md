@@ -37,9 +37,9 @@ Din enunț am ales 4 cerințe principale, implementate complet:
 | Email | Parolă | Rol |
 | --- | --- | --- |
 | admin@test.com | Admin1! | Admin |
-| ana@test.com | User1! | User (organizează „City break la Roma”) |
-| bogdan@test.com | User1! | User (organizează „Excursie în Munții Bucegi”) |
-| cristina@test.com | User1! | User (organizează „Târgul de Crăciun din Viena”) |
+| ana@test.com | User1! | User (organizează „Road trip pe Transalpina”) |
+| bogdan@test.com | User1! | User (organizează „Caiac în Delta Dunării”) |
+| cristina@test.com | User1! | User (organizează „Weekend la Porto”) |
 
 ## Structura
 

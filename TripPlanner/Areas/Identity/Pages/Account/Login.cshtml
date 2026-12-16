@@ -1,0 +1,49 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Intră în cont";
+}
+
+<div class="row justify-content-center">
+    <div class="col-xl-10">
+        <div class="auth">
+            <div class="auth-side">
+                <div class="auth-brand">Trip Planner</div>
+                <p class="auth-quote">Planul e gata înainte de plecare.</p>
+            </div>
+
+            <div class="auth-form">
+                <h1 class="mb-4">@ViewData["Title"]</h1>
+
+                <form id="account" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="nume@exemplu.ro" />
+                        <label asp-for="Input.Email"></label>
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="parola" />
+                        <label asp-for="Input.Password"></label>
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    </div>
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        <label class="form-check-label" asp-for="Input.RememberMe"></label>
+                    </div>
+
+                    <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Intră în cont</button>
+                </form>
+
+                <p class="mt-4 mb-0 text-muted">
+                    Nu ai cont? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Creează unul</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

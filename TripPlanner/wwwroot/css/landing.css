@@ -1,0 +1,166 @@
+/* pe prima pagină bara de sus stă peste zona închisă la culoare */
+.page-landing {
+  overflow-x: hidden;
+}
+
+.page-landing .site-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background-color: transparent;
+  border-bottom: none;
+}
+
+.page-landing .site-nav .navbar-brand,
+.page-landing .site-nav .nav-link {
+  color: var(--paper);
+}
+
+.page-landing .site-nav .nav-link:hover {
+  color: var(--brass);
+}
+
+.page-landing .navbar-toggler {
+  filter: invert(1);
+}
+
+/* secțiunea trece de lățimea containerului, pe tot ecranul */
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.hero {
+  position: relative;
+  padding: 10rem 0 14rem;
+  background-color: var(--night);
+  color: var(--paper);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/contur.svg") center / cover;
+  opacity: 0.18;
+}
+
+.hero > .container {
+  position: relative;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  max-width: 15ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero-text {
+  max-width: 36rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: rgba(244, 239, 230, 0.75);
+}
+
+.hero-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.hero-actions .btn {
+  padding: 0.85rem 1.6rem;
+}
+
+.link-line {
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--brass);
+}
+
+.link-line:hover {
+  color: var(--brass);
+}
+
+/* captura aplicației urcă peste partea de jos a zonei închise */
+.shot {
+  position: relative;
+  margin-top: -10rem;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -30px rgba(15, 27, 25, 0.45);
+}
+
+.departures {
+  padding: 6rem 0 5rem;
+}
+
+.departures h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.departure {
+  display: grid;
+  grid-template-columns: 7rem 1fr 1fr 8rem;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.departure:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.departure-date {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.departure-place {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.departure-title,
+.departure-count {
+  color: var(--muted);
+}
+
+.departure-count {
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding: 7rem 0 9rem;
+  }
+
+  .shot {
+    margin-top: -6rem;
+  }
+
+  .departure {
+    grid-template-columns: 5rem 1fr;
+  }
+
+  .departure-title,
+  .departure-count {
+    display: none;
+  }
+}

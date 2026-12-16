@@ -1,5 +1,31 @@
+:root {
+  --night: #0f1b19;
+  --night-soft: #182825;
+  --paper: #f4efe6;
+  --paper-dark: #ebe3d4;
+  --ink: #17201e;
+  --muted: #69706a;
+  --brass: #b08a55;
+  --brass-dark: #8c6a3c;
+  --line: rgba(23, 32, 30, 0.14);
+
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: "Schibsted Grotesk", sans-serif;
+  --bs-border-radius: 2px;
+  --bs-border-radius-sm: 2px;
+  --bs-border-radius-lg: 2px;
+  --bs-border-color: var(--line);
+  --bs-link-color: var(--brass-dark);
+  --bs-link-hover-color: var(--ink);
+  --bs-link-color-rgb: 140, 106, 60;
+  --bs-link-hover-color-rgb: 23, 32, 30;
+}
+
 html {
-  font-size: 14px;
+  font-size: 15px;
+  position: relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,62 +34,205 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
   margin-bottom: 60px;
+  -webkit-font-smoothing: antialiased;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+h1, h2, h3, h4, h5 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+a {
+  text-underline-offset: 3px;
 }
 
-.hero {
-  background: linear-gradient(135deg, #198754 0%, #0f5132 100%);
+.text-muted {
+  color: var(--muted) !important;
 }
 
-.hero-icon {
-  font-size: 9rem;
-  opacity: 0.85;
+/* bara de sus */
+.site-nav {
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
-.feature-icon {
-  font-size: 2.5rem;
-  color: #198754;
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 
-.step-number {
-  width: 3rem;
-  height: 3rem;
-  line-height: 3rem;
-  margin: 0 auto;
-  border-radius: 50%;
-  background-color: #198754;
-  color: white;
-  font-weight: bold;
-  font-size: 1.25rem;
+.site-nav .nav-link {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.site-nav .nav-link:hover {
+  color: var(--brass-dark);
+}
+
+/* butoane */
+.btn {
+  border-radius: 2px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary, .btn-success {
+  --bs-btn-bg: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: var(--brass-dark);
+  --bs-btn-hover-border-color: var(--brass-dark);
+  --bs-btn-active-bg: var(--brass-dark);
+  --bs-btn-active-border-color: var(--brass-dark);
+  --bs-btn-disabled-bg: var(--muted);
+  --bs-btn-disabled-border-color: var(--muted);
+}
+
+.btn-outline-primary, .btn-outline-success, .btn-outline-secondary {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--line);
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-border-color: var(--ink);
+  --bs-btn-hover-color: var(--paper);
+}
+
+.btn-link {
+  --bs-btn-color: var(--brass-dark);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-active-color: var(--ink);
+}
+
+.btn-brass {
+  background-color: var(--brass);
+  border-color: var(--brass);
+  color: var(--night);
+}
+
+.btn-brass:hover {
+  background-color: var(--paper);
+  border-color: var(--paper);
+  color: var(--night);
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus, .form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(176, 138, 85, 0.35);
+}
+
+/* carduri și formulare */
+.card {
+  background-color: #fbf8f2;
+  border: 1px solid var(--line);
+}
+
+.form-control, .form-select {
+  background-color: #fffdf9;
+  border-color: var(--line);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--brass);
+}
+
+.form-check-input:checked {
+  background-color: var(--ink);
+  border-color: var(--ink);
 }
 
 .trip-card {
-  transition: transform 0.15s;
+  transition: transform 0.15s, border-color 0.15s;
 }
 
 .trip-card:hover {
   transform: translateY(-3px);
+  border-color: var(--brass);
 }
 
-.cta {
-  background-color: #e8f5ee;
+.site-footer {
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+/* pagina de login și cea de register: un panou închis cu harta și formularul alături */
+.auth {
+  display: flex;
+  min-height: 560px;
+  margin: 2rem 0;
+  border: 1px solid var(--line);
+  background-color: #fbf8f2;
+}
+
+.auth-side {
+  flex: 1;
+  position: relative;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--night);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.auth-side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/contur.svg") center / cover;
+  opacity: 0.35;
+}
+
+.auth-side > * {
+  position: relative;
+}
+
+.auth-brand {
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+}
+
+.auth-quote {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  max-width: 18rem;
+}
+
+.auth-form {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-form h1 {
+  font-size: 2.2rem;
+}
+
+@media (max-width: 767px) {
+  .auth-side {
+    display: none;
+  }
+
+  .auth-form {
+    padding: 2rem 1.25rem;
+  }
+}
+
+.card-header.bg-white {
+  background-color: transparent !important;
+}
+
+.badge.bg-success {
+  background-color: var(--ink) !important;
+}
+
+.list-group {
+  --bs-list-group-bg: transparent;
 }
