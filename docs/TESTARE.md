@@ -31,9 +31,32 @@ Testat pe 13.12.2026; capturile sunt din 14.12.2026.
 
 ## Rareș: cerința 5
 
+Testat pe 13.12.2026; T34 pe 16.12.2026.
+
 | # | Cont | Pași | Rezultat așteptat | OK | Captură |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| T21 | ana | Roma → Adaugă activitate → trimite formularul gol | mesaj sub titlu, descriere și cele două date, nimic salvat | [x] | |
+| T22 | ana | data de început 20.01.2027, de finalizare 10.01.2027 | „Data de finalizare trebuie să fie după data de început” (validare pe server) | [x] | |
+| T23 | ana | completează corect, fără imagine și fără link video | „Adăugați o imagine sau un link video” | [x] | |
+| T24 | ana | încarcă un fișier `.pdf` în loc de imagine | „Sunt permise doar imagini jpg, jpeg, png sau gif” | [x] | |
+| T25 | ana | link video `https://www.google.com` | „Linkul trebuie să fie un video de pe YouTube sau Vimeo” | [x] | |
+| T26 | ana | completează corect, cu o imagine `.jpg` | redirect la pagina călătoriei, mesaj „Activitatea a fost adăugată”; pe pagina activității apare imaginea | [x] | |
+| T27 | ana | Editează → adaugă un link YouTube | video-ul apare pe pagina activității și pornește | [x] | |
+| T28 | ana | Editează → schimbă titlul | titlul nou pe pagină, mesaj „Activitatea a fost modificată” | [x] | |
+| T29 | ana | Șterge → confirmă | activitatea dispare din lista călătoriei, mesaj „Activitatea a fost ștearsă” | [x] | |
+| T30 | bogdan | deschide „City break la Roma” (doar participant) | fără butonul „Adaugă activitate” | [x] | |
+| T31 | bogdan | deschide o activitate din Roma | pagina activității, fără butoanele Editează și Șterge | [x] | |
+| T32 | bogdan | scrie `/Activities/New?tripId=1` | redirect la listă, „Doar organizatorul poate adăuga activități” | [x] | |
+| T33 | cristina | scrie `/Activities/Show/4` (activitate din Bucegi, unde nu participă) | redirect la listă, „Nu aveți acces la această activitate” | [x] | |
+| T34 | ana | Roma (15.04-18.04.2027) → activitate care se termină pe 25.04.2027 | „Activitatea trebuie să se termine până la finalul călătoriei (18.04.2027)” | [ ] | |
+
+### Partea lui Mihai, testată de Rareș
+
+| # | Cont | Pași | Rezultat așteptat | OK | Captură |
+| --- | --- | --- | --- | --- | --- |
+| T35 | bogdan | Activitățile mele | apare „Rezervarea cazării” | [x] | |
+| T36 | bogdan | schimbă statusul „Rezervarea cazării” | statusul nou salvat | [x] | |
+| T37 | bogdan | deschide „City break la Roma” | fără butoane de editare sau ștergere a călătoriei | [x] | |
 
 ## Trello
 

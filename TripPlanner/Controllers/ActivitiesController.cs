@@ -95,6 +95,7 @@ public class ActivitiesController : Controller
 
         CheckImage(Image);
         CheckVideo(activity.VideoUrl);
+        CheckTripDates(activity, trip);
 
         if (Image is null && string.IsNullOrEmpty(activity.VideoUrl))
         {
@@ -161,6 +162,7 @@ public class ActivitiesController : Controller
 
         CheckImage(Image);
         CheckVideo(requestActivity.VideoUrl);
+        CheckTripDates(requestActivity, activity.Trip);
 
         if (Image is null && activity.MediaPath is null && string.IsNullOrEmpty(requestActivity.VideoUrl))
         {
@@ -223,6 +225,19 @@ public class ActivitiesController : Controller
     private bool CanManage(Trip trip)
     {
         return trip.OrganizerId == _userManager.GetUserId(User) || User.IsInRole("Admin");
+    }
+
+    private void CheckTripDates(TripActivity activity, Trip trip)
+    {
+        if (activity.StartDate?.Date < trip.CreatedAt.Date)
+        {
+            ModelState.AddModelError("StartDate", $"Activitatea nu poate începe înainte de crearea călătoriei ({trip.CreatedAt:dd.MM.yyyy})");
+        }
+
+        if (activity.EndDate?.Date > trip.EndDate?.Date)
+        {
+            ModelState.AddModelError("EndDate", $"Activitatea trebuie să se termine până la finalul călătoriei ({trip.EndDate:dd.MM.yyyy})");
+        }
     }
 
     private void CheckImage(IFormFile? image)
