@@ -48,7 +48,7 @@ Testat pe 13.12.2026; T34 pe 16.12.2026.
 | T31 | bogdan | deschide o activitate din Transalpina | pagina activității, fără butoanele Editează și Șterge | [x] | |
 | T32 | bogdan | scrie `/Activities/New?tripId=1` | redirect la listă, „Doar organizatorul poate adăuga activități” | [x] | |
 | T33 | cristina | scrie `/Activities/Show/4` (activitate din Delta, unde nu participă) | redirect la listă, „Nu aveți acces la această activitate” | [x] | |
-| T34 | ana | Transalpina (08.07-11.07.2027) → activitate care se termină pe 15.07.2027 | „Activitatea trebuie să se termine până la finalul călătoriei (11.07.2027)” | [ ] | |
+| T34 | ana | Transalpina (08.07-11.07.2027) → activitate care se termină pe 15.07.2027 | „Activitatea trebuie să se termine până la finalul călătoriei (11.07.2027)” | [x] | |
 
 ### Partea lui Mihai, testată de Rareș
 
