@@ -16,6 +16,8 @@
   --bs-border-radius-sm: 2px;
   --bs-border-radius-lg: 2px;
   --bs-border-color: var(--line);
+  --bs-link-color: var(--brass-dark);
+  --bs-link-hover-color: var(--ink);
   --bs-link-color-rgb: 140, 106, 60;
   --bs-link-hover-color-rgb: 23, 32, 30;
 }
@@ -96,6 +98,12 @@ a {
   --bs-btn-hover-bg: var(--ink);
   --bs-btn-hover-border-color: var(--ink);
   --bs-btn-hover-color: var(--paper);
+}
+
+.btn-link {
+  --bs-btn-color: var(--brass-dark);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-active-color: var(--ink);
 }
 
 .btn-brass {
@@ -215,4 +223,16 @@ a {
   .auth-form {
     padding: 2rem 1.25rem;
   }
+}
+
+.card-header.bg-white {
+  background-color: transparent !important;
+}
+
+.badge.bg-success {
+  background-color: var(--ink) !important;
+}
+
+.list-group {
+  --bs-list-group-bg: transparent;
 }
