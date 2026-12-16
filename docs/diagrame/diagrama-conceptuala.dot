@@ -1,0 +1,57 @@
+digraph C {
+  layout=neato; splines=true; overlap=false; bgcolor="white"; pad=0.4;
+  node [shape=plain, fontname="Inter", fontsize=12];
+  edge [fontname="Inter", fontsize=11, color="#444444", arrowhead=crow, arrowtail=tee, dir=both, penwidth=1.3];
+
+  U [pos="0,0!", label=<
+  <table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#1f4e79">
+    <tr><td bgcolor="#1f4e79" colspan="2"><font color="white"><b>AspNetUsers</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left" port="id">Id  nvarchar(450)</td></tr>
+    <tr><td></td><td align="left">UserName  nvarchar(256)</td></tr>
+    <tr><td></td><td align="left">Email  nvarchar(256)</td></tr>
+    <tr><td></td><td align="left">PasswordHash  nvarchar(max)</td></tr>
+    <tr><td></td><td align="left"><font color="#666666">... restul coloanelor Identity</font></td></tr>
+  </table>>];
+
+  P [pos="6,3.2!", label=<
+  <table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#b26b00">
+    <tr><td bgcolor="#b26b00" colspan="2"><font color="white"><b>TripParticipants</b></font></td></tr>
+    <tr><td align="left" port="trip_w"><b>PK, FK</b></td><td align="left" port="trip">TripId  int</td></tr>
+    <tr><td align="left" port="user"><b>PK, FK</b></td><td align="left">UserId  nvarchar(450)</td></tr>
+    <tr><td></td><td align="left">JoinedAt  datetime2</td></tr>
+  </table>>];
+
+  T [pos="12,0!", label=<
+  <table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#1f4e79">
+    <tr><td bgcolor="#1f4e79" colspan="2"><font color="white"><b>Trips</b></font></td></tr>
+    <tr><td align="left" port="id_w"><b>PK</b></td><td align="left" port="id">Id  int</td></tr>
+    <tr><td></td><td align="left">Title  nvarchar(100)</td></tr>
+    <tr><td></td><td align="left">Destination  nvarchar(100)</td></tr>
+    <tr><td></td><td align="left">Description  nvarchar(max)</td></tr>
+    <tr><td></td><td align="left">StartDate  datetime2</td></tr>
+    <tr><td></td><td align="left">EndDate  datetime2</td></tr>
+    <tr><td></td><td align="left">CreatedAt  datetime2</td></tr>
+    <tr><td align="left" port="org"><b>FK</b></td><td align="left">OrganizerId  nvarchar(450)</td></tr>
+  </table>>];
+
+  A [pos="6,-4.6!", label=<
+  <table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#1f4e79">
+    <tr><td bgcolor="#1f4e79" colspan="2"><font color="white"><b>TripActivities</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">Id  int</td></tr>
+    <tr><td></td><td align="left">Title  nvarchar(100)</td></tr>
+    <tr><td></td><td align="left">Description  nvarchar(max)</td></tr>
+    <tr><td></td><td align="left">Status  int (0 De făcut, 1 În desfășurare, 2 Finalizată)</td></tr>
+    <tr><td></td><td align="left">StartDate  datetime2</td></tr>
+    <tr><td></td><td align="left">EndDate  datetime2</td></tr>
+    <tr><td></td><td align="left">MediaPath  nvarchar(max) NULL</td></tr>
+    <tr><td></td><td align="left">VideoUrl  nvarchar(max) NULL</td></tr>
+    <tr><td align="left"><b>FK</b></td><td align="left" port="trip">TripId  int</td></tr>
+    <tr><td align="left" port="user"><b>FK</b></td><td align="left">AssignedUserId  nvarchar(450) NULL</td></tr>
+  </table>>];
+
+  U:id:e -> T:org:w [label="organizează (Restrict)"];
+  U:id:e -> P:user:w [label="Restrict"];
+  T:id_w:w -> P:trip:e [label="Cascade"];
+  T:id:e -> A:trip:e [label="Cascade"];
+  U:id:e -> A:user:w [label="responsabil (Set Null)", arrowtail=teeodot];
+}
