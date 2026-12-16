@@ -1,0 +1,48 @@
+@model TripActivity
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label">Titlul activității</label>
+    <input asp-for="Title" class="form-control" placeholder="ex: Rezervarea cazării" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label">Descrierea</label>
+    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="StartDate" class="form-label">Data de început</label>
+        <input asp-for="StartDate" class="form-control" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="EndDate" class="form-label">Data de finalizare</label>
+        <input asp-for="EndDate" class="form-control" />
+        <span asp-validation-for="EndDate" class="text-danger"></span>
+    </div>
+</div>
+
+<p class="form-text mb-2">Activitatea trebuie să aibă o imagine, un video sau amândouă.</p>
+
+<div class="mb-3">
+    <label for="Image" class="form-label">Imagine (jpg, jpeg, png sau gif, maxim 5 MB)</label>
+    @if (Model.MediaPath != null)
+    {
+        <div class="mb-2">
+            <img src="@Model.MediaPath" class="img-thumbnail" style="max-height: 150px" alt="Imaginea activității" />
+        </div>
+    }
+    <input type="file" name="Image" id="Image" class="form-control" accept=".jpg,.jpeg,.png,.gif" />
+    <span asp-validation-for="MediaPath" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="VideoUrl" class="form-label">Link video YouTube sau Vimeo</label>
+    <input asp-for="VideoUrl" class="form-control" placeholder="ex: https://www.youtube.com/watch?v=..." />
+    <span asp-validation-for="VideoUrl" class="text-danger"></span>
+</div>
