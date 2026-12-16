@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace TripPlanner.Models;
 
-// se numește TripActivity, nu Activity, ca să nu intre în conflict cu System.Diagnostics.Activity
 public class TripActivity : IValidatableObject
 {
     [Key]
@@ -23,7 +22,6 @@ public class TripActivity : IValidatableObject
     [Required(ErrorMessage = "Data de finalizare este obligatorie")]
     public DateTime? EndDate { get; set; }
 
-    // calea imaginii încărcate, de forma /uploads/activities/<nume>.jpg
     public string? MediaPath { get; set; }
 
     public string? VideoUrl { get; set; }
