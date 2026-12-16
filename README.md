@@ -52,8 +52,15 @@ TripPlanner/
   Views/         câte un folder pentru fiecare controller + Shared
 docs/
   TESTARE.md     scenariile testate
+  diagrame/      diagrama E-R și diagrama conceptuală (.png + sursa .dot)
   screenshots/   capturi din aplicație și din Trello
 ```
+
+## Baza de date
+
+![Diagrama E-R](docs/diagrame/diagrama-er.png)
+
+![Diagrama conceptuală](docs/diagrame/diagrama-conceptuala.png)
 
 ## Cum lucrăm pe Git
 
